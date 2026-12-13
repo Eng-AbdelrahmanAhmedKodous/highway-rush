@@ -78,6 +78,8 @@ public class Debris : MonoBehaviour
         }
     }
 
+    public static void ResetStatics() { All.Clear(); }
+
     public static void ClearAll()
     {
         foreach (var d in new List<Debris>(All)) Destroy(d.gameObject);

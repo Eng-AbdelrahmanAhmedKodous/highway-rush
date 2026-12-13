@@ -15,6 +15,17 @@ public class GameBootstrap : MonoBehaviour
     public AudioClip coinClip;
     public AudioClip clickClip;
 
+    // Unity 6.7 بيشغّل الـ Play من غير Domain Reload، فلازم نفضّي الـ static بإيدينا قبل كل Play
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetStatics()
+    {
+        TrafficCar.Active.Clear();
+        Coin.Active.Clear();
+        Debris.ResetStatics();
+        SpriteFactory.ResetCache();
+        AudioListener.volume = 1f;
+    }
+
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void AutoCreate()
     {
@@ -25,7 +36,7 @@ public class GameBootstrap : MonoBehaviour
     public static T FindOne<T>() where T : Object
     {
 #if UNITY_2023_1_OR_NEWER
-        return Object.FindFirstObjectByType<T>();
+        return Object.FindAnyObjectByType<T>();
 #else
         return Object.FindObjectOfType<T>();
 #endif

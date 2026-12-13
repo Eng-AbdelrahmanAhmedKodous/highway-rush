@@ -15,6 +15,16 @@ public static class SpriteFactory
     static Material unlitMaterial;
     static bool materialChecked;
 
+    /// بيمسح الصور المحفوظة (مهم في Unity 6.7 لأنه مش بيعمل Reset للـ static بين كل Play والتاني)
+    public static void ResetCache()
+    {
+        square = circle = tree = coin = null;
+        carCache.Clear();
+        truckCache.Clear();
+        unlitMaterial = null;
+        materialChecked = false;
+    }
+
     /// بيخلي الـ sprite يبان بألوانه الحقيقية حتى لو المشروع URP ومفيش إضاءة
     public static void ApplyMaterial(SpriteRenderer sr)
     {
