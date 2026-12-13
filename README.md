@@ -1,74 +1,80 @@
-# Highway Rush — لعبة 2D على Unity
+# 🚗 Highway Rush — 2D Unity Game
 
-لعبة عربيات على طريق سريع، ماشية بنفس فكرة Flappy Bird: تتفادى العربيات، وكل عربية تعديها بتاخد نقطة، ولو خبطت اللعبة بتخلص.
+A 2D endless highway racer built in Unity, inspired by Flappy Bird: dodge the traffic, every car you pass is a point, and one crash ends the run.
 
-## اللعبة ومتطلبات الدكتورة
+> 🇪🇬 Arabic version: [README_AR.md](README_AR.md)
 
-| المطلوب | اتعمل إزاي |
+## Features
+
+| Requirement | How it is done |
 |---|---|
-| 1. Score بيزيد لما أكسب | كل عربية تعديها بـ +1، والعملة بـ +5. وفيه Best Score بيتحفظ على الجهاز |
-| 2. شاشة Restart / Quit لما أخسر | شاشة Game Over فيها Play Again و Main Menu و Quit (وزرار Enter بيعيد اللعب) |
-| 3. Audio | موسيقى خلفية، صوت موتور بيعلى مع السرعة، صوت خبطة، صوت نقطة، صوت عملة، كليك للزراير |
-| 4. Multiplayer أو Single | الاتنين: 1 Player و 2 Players على نفس الكيبورد |
+| Increasing score | +1 for every car passed, +5 for every coin. Best score is saved on the device |
+| Restart / Quit screen on losing | Game Over screen with Play Again, Main Menu and Quit (Enter restarts) |
+| Audio | Background music, engine sound that rises with speed, crash, point, coin and button-click sounds |
+| Multiplayer or single player | Both: 1 Player and 2 Players on the same keyboard |
 
-**إضافات:** السرعة بتزيد مع الوقت، وفيه تريلات، وعدّاد km/h، وشاشة Pause، وانفجار وهزة للكاميرا لما تخبط، وشجر وخطوط طريق متحركة. والسبونر بيضمن إن فيه دايمًا حارة فاضية تعدي منها.
+**Extras:** speed increases over time, trucks, km/h speedometer, pause screen, explosion and camera shake on crash, moving trees and lane lines. The spawner always leaves at least one free lane.
 
-## التشغيل (5 دقايق)
+## Run it
 
-1. افتح Unity Hub، واعمل New Project، واختار قالب **2D** (أي نسخة 2021.3 أو أحدث، و Unity 6 شغالة).
-2. انسخ فولدر `Scripts` كله جوه فولدر `Assets` بتاع المشروع.
-3. استنى لحد ما Unity يخلص Compile.
-4. افتح أي Scene (الـ SampleScene العادية تنفع)، ودوس **Play**.
+1. Clone the repo: `git clone https://github.com/Eng-AbdelrahmanAhmedKodous/highway-rush.git`
+2. In **Unity Hub** → **Add** → **Add project from disk** → pick the cloned folder.
+3. Open it with **Unity 6000.7** (other Unity 6 versions should work; Unity will offer to upgrade).
+4. Open `Assets/Scenes/SampleScene` and press **Play**.
 
-خلاص كده. **مش محتاجين تضيفوا ولا GameObject ولا صورة ولا صوت**، لأن السكربت `GameBootstrap` بيبني اللعبة كلها لوحده أول ما تدوسوا Play.
+No GameObjects, sprites or sound files are needed: `GameBootstrap.cs` builds the whole game at runtime when you press Play.
 
-## التحكم
+> Only want the scripts? Create a new **2D** project and copy `Assets/Scripts` into its `Assets` folder.
 
-| | Single Player | 2 Players |
+## Controls
+
+| | Single player | 2 players |
 |---|---|---|
-| يمين / شمال | A / D أو الأسهم | لاعب 1: A / D — لاعب 2: الأسهم |
-| Pause | Esc أو P | Esc أو P |
-| كتم الصوت | M | M |
-| بدء / إعادة اللعب | Enter | Enter |
+| Left / Right | A / D or arrow keys | Player 1: A / D — Player 2: arrow keys |
+| Pause | Esc or P | Esc or P |
+| Mute | M | M |
+| Start / Restart | Enter | Enter |
 
-في الـ 2 Players: اللي يخبط عربيته بتقف، والتاني بيكمل ويفضل يجمع نقط. لما الاتنين يخبطوا، اللعبة بتعلن مين كسب.
+In 2-player mode a crashed car stops while the other keeps scoring. When both crash, the game announces the winner.
 
-## الملفات ومين يشرح إيه (تقسيم لتيم من 4)
+## Code overview
 
-| الشخص | الملفات | بتعمل إيه |
+| Area | Files | What it does |
 |---|---|---|
-| 1 | `PlayerCar.cs` و `InputHelper.cs` | حركة اللاعب بين الحارات والكيبورد |
-| 2 | `TrafficCar.cs` و `TrafficSpawner.cs` و `Coin.cs` | العربيات والعملات وظهورها ومنع الحارات المقفولة |
-| 3 | `GameManager.cs` و `UIManager.cs` | حالة اللعبة والسكور والتصادم والشاشات (Menu / Pause / Game Over) |
-| 4 | `AudioManager.cs` و `SoundFactory.cs` و `RoadScroller.cs` و `SpriteFactory.cs` و `Effects.cs` | الصوت والرسومات والطريق والانفجار |
+| Player | `PlayerCar.cs`, `InputHelper.cs` | Lane movement and keyboard input |
+| Traffic | `TrafficCar.cs`, `TrafficSpawner.cs`, `Coin.cs` | Cars, coins, spawning and keeping a lane open |
+| Game flow | `GameManager.cs`, `UIManager.cs` | Game state, score, collisions, Menu / Pause / Game Over screens |
+| Audio & visuals | `AudioManager.cs`, `SoundFactory.cs`, `RoadScroller.cs`, `SpriteFactory.cs`, `Effects.cs` | Generated sounds and sprites, scrolling road, explosion |
+| Entry point | `GameBootstrap.cs` | Wires everything together |
 
-`GameBootstrap.cs` هو نقطة البداية، وبيوصّل كل ده ببعض.
+## Tweaking the game
 
-## لو الدكتورة طلبت تعديل (أشهر التعديلات)
+Most values are at the top of `GameManager.cs`:
 
-كل الأرقام دي في أول `GameManager.cs`:
-
-| عايزين | غيّروا |
+| To change | Edit |
 |---|---|
-| حارات أكتر أو أقل | `LaneCount` |
-| اللعبة أسرع أو أبطأ | `StartSpeed` و `MaxSpeed` |
-| الصعوبة تزيد أسرع | `Acceleration` |
-| العملة بكام | `CoinValue` |
-| لون عربية اللاعب | `P1Color` و `P2Color` |
-| العربيات تكتر أو تقل | في `TrafficSpawner.cs` غيّروا الأرقام `1.05f, 0.4f` (المسافة بين كل عربية والتانية) |
-| تريلات أكتر | في `TrafficSpawner.cs` غيّروا `0.2f` في `Random.value < 0.2f` |
+| Number of lanes | `LaneCount` |
+| Game speed | `StartSpeed`, `MaxSpeed` |
+| How fast it gets harder | `Acceleration` |
+| Coin value | `CoinValue` |
+| Player car colors | `P1Color`, `P2Color` |
+| Traffic density | `1.05f, 0.4f` in `TrafficSpawner.cs` (gap between cars) |
+| More trucks | `0.2f` in `Random.value < 0.2f` in `TrafficSpawner.cs` |
 
-## أصوات أو صور حقيقية (اختياري)
+### Custom sounds or sprites (optional)
 
-- **أصوات:** اعملوا GameObject فاضي في الـ Scene، وضيفوا عليه `GameBootstrap`، واسحبوا ملفات الصوت (mp3 أو wav) في الخانات اللي في الـ Inspector. أي خانة تفضل فاضية اللعبة هتستخدم الصوت المتولد بتاعها.
-- **صور:** بدّلوا `SpriteFactory.Car(...)` بـ Sprite بتاعكم جوه `PlayerCar.Create` و `TrafficCar.Create`.
+- **Sounds:** add `GameBootstrap` to an empty GameObject in the scene and drag audio files (mp3/wav) into its Inspector slots. Empty slots fall back to the generated sounds.
+- **Sprites:** replace `SpriteFactory.Car(...)` with your own Sprite in `PlayerCar.Create` and `TrafficCar.Create`.
 
-## Build (ملف exe)
+## Build an .exe
 
-افتحوا File ثم Build Settings، واختاروا Windows، واضغطوا Build.
+File → Build Settings → Windows → Build.
 
-## لو حصلت مشكلة
+## Troubleshooting
 
-- **إيرور فيه كلمة `Input` أو `InputSystem`:** روحوا Edit ثم Project Settings ثم Player ثم Active Input Handling، واختاروا **Both**.
-- **العربيات سودا أو مش باينة:** استخدموا الـ SampleScene اللي جاية مع القالب (فيها Global Light 2D).
-- **النص بتاع الشاشات بالإنجليزي:** ده مقصود، لأن الـ Text العادي في Unity مبيكتبش عربي صح.
+- **Errors mentioning `Input` or `InputSystem`:** Edit → Project Settings → Player → Active Input Handling → **Both**.
+- **Cars look black or invisible:** use `SampleScene` (it has a Global Light 2D).
+- **UI text is in English:** intentional — Unity's legacy Text doesn't render Arabic correctly.
+
+---
+Course team project · Built with Unity 6 · C#
